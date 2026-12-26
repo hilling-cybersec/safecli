@@ -14,6 +14,23 @@
 
 [**Play the three cases**](https://hilling-cybersec.github.io/safecli/) · A menu, a message and a release. Decide what the evidence proves in each case. No sign-in or installation.
 
+[**What will autosave send?**](https://hilling-cybersec.github.io/safecli/forms/) · Erase an apartment number while a save is in flight and replay the reply. [Download all four exercises](https://github.com/hilling-cybersec/safecli/releases/tag/field-notes-2026-12-26) to run offline.
+
+## Which tool answers your question?
+
+| Question | MCP tool | What it needs |
+| --- | --- | --- |
+| Does the public page open after a deploy? | `check_website` | One requested public hostname. No key. Check the observation time. |
+| Will a bare domain appear as a link in a message? | `review_domain` | One hostname. The free comparison uses five renderer settings and never visits the destination. |
+| Is my client connected? | `get_pricing` | Empty arguments, no key and no checkout. |
+| When is my next scheduled check? | `get_monitoring_status` | A connected monitoring account and explicit `monitoring:read` consent. |
+
+If a call for private monitoring is denied, the schedule stays unknown. A public page check cannot answer that question. For a connection test, use this public request at [the MCP endpoint](https://safecli.org/docs/agents).
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_pricing","arguments":{}}}
+```
+
 ## Try just the public check in Claude Code
 
 ```sh
