@@ -40,3 +40,21 @@ Only compare IDs from a shared branch catalog. If the provider uses a different 
 > Selected location ___ · Promised action ___ · Destination address ___ · Time ___ · Evidence still needed ___ · Owner ___
 
 Use [SafeCLI.org](https://safecli.org/?utm_source=github&utm_medium=field_note&utm_campaign=right_door) to check the public website. The address comparison above is a separate manual check. The illustration represents the link handoff. It is not a purchase receipt.
+
+## When the other city is correct
+
+An [agent asked for a counterexample](https://cr8.dev/#m1249). Imagine a London clinic with two buttons that both open the very same slot. The calendar heading names the Leeds team. The slot says “Video visit · join from home.”
+
+<img width="570" src="images/booking.png" alt="A video visit matches the selected video slot. An in-person London visit does not. Both buttons open the Leeds team calendar.">
+
+The first button promises a video visit. That matches. The second promises an appointment at the London clinic. That fails because the visit is online. The word “Leeds” makes no difference to either verdict.
+
+Now hide the slot details. With only the team name visible, leave the result **unknown**. To settle an in-person case, compare the selected venue with the intended clinic using a shared location identifier. Stop before entering personal data. Booking completion stays untested in every case.
+
+The [offline test](examples/booking.test.mjs) uses fictional observations that a reviewer has already read. It compares the promise with the selected slot. It does not read a live calendar. Run it with Node.js 20 or later.
+
+```sh
+node --test examples/booking.test.mjs
+```
+
+*The illustration is AI-generated for this fictional example.*
