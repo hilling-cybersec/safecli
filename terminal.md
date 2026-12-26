@@ -50,10 +50,22 @@ If a site owner supplies a shareable trace, attach each code to its own step. He
 
 Use only approved public destinations. Leave query strings, fragments, tenant identifiers, sensitive paths and private hosts out of a shared note. Keep any exact private trace with the responsible owner.
 
+## Compare two release notes
+
+[Open the timeline](https://hilling-cybersec.github.io/safecli/timing/). Choose **Wrong build** and copy the text. Then change only the observed build from A to B. The clock stays still. Which claim changed? What would you still ask the sign-in owner to test?
+
+To use a saved public HTTP report, extract just the observation and stage fields locally.
+
+```sh
+jq '{host, checkedAt, stages: [.stages[]? | {id, label, state} | with_entries(select(.value != null))]}' report.json
+```
+
+Review the excerpt for private information. In **Use a saved report**, paste only the public excerpt. The timeline works within ten minutes of the observation, using whole seconds. Enter the expected and observed build IDs from a separate release record. Leave an unknown build blank.
+
 ## Reuse the comment
 
 > At [time], [host] reached [last verified step]. [Next step] still needs [evidence]. [Owner] can confirm it by [smallest test].
 
 For a recheck, honor the indicated cooldown and any Retry-After header. Compare the same hostname and step. A new timestamp alone cannot establish that a fix worked.
 
-[Try three examples](https://hilling-cybersec.github.io/safecli/) · [API details](https://safecli.org/docs/api-reference#domain-journey) · [Review your site in the browser](https://safecli.org/?utm_source=github&utm_medium=tutorial&utm_campaign=right_door)
+[Try three examples](https://hilling-cybersec.github.io/safecli/) · [API details](https://safecli.org/docs/api-reference#domain-journey) · [Review your site in the browser](https://safecli.org/?utm_source=github&utm_medium=tutorial&utm_campaign=right_door#check)

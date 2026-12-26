@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Which build did you test? · SafeCLI.org</title>
+  <meta name="description" content="Move a deployment around a fixed website observation. Spot old reports, tied clocks and mismatched builds, then copy a release handoff.">
+  <link rel="stylesheet" href="timing.css">
+  <script defer src="timing.js"></script>
+</head>
+<body>
+  <header>
+    <strong>SafeCLI.org</strong>
+    <span>Website field notes</span>
+    <a href="https://safecli.org/?utm_source=github_pages&amp;utm_medium=timing&amp;utm_campaign=release_time#check">Check your website ↗</a>
+  </header>
+  <main>
+    <h1>Which build did you test?</h1>
+    <p class="intro">Move the deployment and change when you open the report. The observation stays fixed.</p>
+    <noscript>This timeline requires JavaScript. The saved check at 14:29:49 UTC predates the example deployment at 14:32. Opening it at 14:35 leaves the evidence unchanged.</noscript>
+    <div id="app" hidden>
+      <div class="cases" role="group" aria-label="Try a scenario">
+        <button type="button" id="reset" aria-pressed="true">Original</button>
+        <button type="button" id="cached" aria-pressed="false">Cache reuse</button>
+        <button type="button" id="tie" aria-pressed="false">Same second</button>
+        <button type="button" id="unknown" aria-pressed="false">No build ID</button>
+        <button type="button" id="wrong" aria-pressed="false">Wrong build</button>
+        <button type="button" id="match" aria-pressed="false">Build match</button>
+      </div>
+      <p id="glance" aria-hidden="true"></p>
+      <div class="workspace">
+        <section class="console" aria-label="Release timeline and build evidence">
+          <div class="stamp"><strong id="host"></strong><span id="date"></span></div>
+          <div class="timeline">
+            <div class="row observed">
+              <div>Observed <strong id="fixed"></strong></div>
+              <div class="rail" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="row deployed">
+              <label for="deploy">Deployed <strong id="deployClock"></strong></label>
+              <div class="rail">
+                <input type="range" id="deploy" min="-600" max="600" step="1" value="131" aria-describedby="hints">
+              </div>
+            </div>
+            <div class="row opened">
+              <label for="open">Opened <strong id="openClock"></strong></label>
+              <div class="rail">
+                <input type="range" id="open" min="0" max="600" step="1" value="311" aria-describedby="hints">
+              </div>
+            </div>
+            <div class="axis" aria-hidden="true"><span>−10 min</span><span>0</span><span>+10 min</span></div>
+          </div>
+          <p id="hints">Drag a circle or use arrow keys for one-second steps. UTC times round down to whole seconds.</p>
+          <div class="builds">
+            <label for="expected">Expected build<input type="text" id="expected" value="B" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Unknown" aria-describedby="buildHelp"></label>
+            <label for="served">Observed build<input type="text" id="served" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Unknown" aria-describedby="buildHelp"></label>
+          </div>
+          <p id="buildHelp">Use public build IDs only. Leave the observed ID blank unless you have separate evidence for this exact request.</p>
+        </section>
+        <article>
+          <div role="status" aria-atomic="true">
+            <div class="kicker" id="tag"></div>
+            <h2 id="verdict"></h2>
+            <p id="reason"></p>
+          </div>
+          <section class="handoff">
+            <div class="split">
+              <h3>Release handoff</h3>
+              <button type="button" id="copy">Copy text</button>
+            </div>
+            <p id="note" tabindex="0"></p>
+            <small id="copied" role="status"></small>
+          </section>
+        </article>
+      </div>
+      <div class="source">
+        <p id="exampleInfo"><a href="https://github.com/hilling-cybersec/safecli/blob/main/examples/safecli.org.json">Saved public report ↗</a> · Deployment, opening time, cache reuse and builds are simulated.</p>
+        <p id="importInfo" hidden>Local excerpt · Both sliders start at the observation. Set the times and build IDs before using the draft.</p>
+        <details id="importer">
+          <summary>Use a saved report</summary>
+          <p><a href="https://github.com/hilling-cybersec/safecli/blob/main/terminal.md#compare-two-release-notes">Extract a public excerpt with jq ↗</a></p>
+          <p>Paste a redacted JSON excerpt with a public hostname and a zoned observation time. Optional stages are read in DNS, website and sign-in order. Omit credentials, private links, customer data and free-form evidence.</p>
+          <label for="excerpt">Public excerpt · up to 8,192 characters</label>
+          <textarea id="excerpt" rows="3" maxlength="8192" autocomplete="off" spellcheck="false" aria-describedby="importStatus" placeholder='{"host":"safecli.org","checkedAt":"2026-12-26T14:29:49Z"}'></textarea>
+          <button type="button" id="load">Load in this tab</button>
+          <p id="importStatus" role="alert"></p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <a href="../">← Back to the cases</a>
+    <span>All calculations stay in this tab.</span>
+    <a href="https://github.com/hilling-cybersec/safecli/blob/main/action/README.md#try-a-manual-check">Use the GitHub Actions workflow ↗</a>
+  </footer>
+</body>
+</html>

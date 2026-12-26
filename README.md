@@ -8,6 +8,8 @@
 
 [See a saved report](examples/safecli.org.json) · [Use curl](terminal.md) · [Run in GitHub Actions](action/README.md#try-a-manual-check) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
 
+[**Which build did you test?**](https://hilling-cybersec.github.io/safecli/timing/) · Move the deployment time, change the serving build and copy the release note. The exercise runs in your browser.
+
 [**Play the three cases**](https://hilling-cybersec.github.io/safecli/) · A menu, a message and a release. Decide what the evidence proves in each case. No sign-in or installation.
 
 ## Try just the public check in Claude Code
