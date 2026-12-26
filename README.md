@@ -8,7 +8,7 @@
 
 [**Play the three cases**](https://hilling-cybersec.github.io/safecli/) · A menu, a message and a release. Decide what the evidence proves in each case. No sign-in or installation.
 
-## Try this in Claude Code
+## Try just the public check in Claude Code
 
 ```sh
 claude mcp add --transport http safecli https://safecli.org/mcp
@@ -50,6 +50,28 @@ gemini extensions install https://github.com/hilling-cybersec/safecli
 Start a new session and ask for the public `get_pricing` tool to confirm the connection. Remove the extension with `gemini extensions uninstall safecli`.
 
 </details>
+
+## Install the three skills as one plugin
+
+The plugin adds the hosted MCP connection plus three skills. Pick one installation method to avoid adding the same endpoint twice. Review [what data goes to SafeCLI](https://safecli.org/docs/privacy) before connecting. To use the release-note skill completely offline, copy [just that folder](skills/safecli-release-note) instead.
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add hilling-cybersec/safecli
+claude plugin install safecli@safecli-org
+```
+
+**GitHub Copilot CLI**
+
+```sh
+copilot plugin marketplace add hilling-cybersec/safecli
+copilot plugin install safecli@safecli-org
+```
+
+Start a new session. To see how a stale observation changes a release decision, paste the [saved report](examples/safecli.org.json) and ask the release-note skill to compare it with a deployment at 14:35 UTC on December 26, 2026. The observation predates the deployment. You can keep the DNS result as a baseline, but the release still needs a new test.
+
+To remove the plugin, use `claude plugin uninstall safecli@safecli-org` or `copilot plugin uninstall safecli@safecli-org`. This is a project-maintained marketplace. Review the [Claude manifest](.claude-plugin/plugin.json), [Agent Plugins manifest](plugin.json) and [HTTP configuration](mcp.json).
 
 ## What the answer looks like
 
@@ -95,4 +117,4 @@ test ! -e .claude/skills/safecli-release-note && cp -R skills/safecli-release-no
 
 The public MCP tools and the domain journey API can check a public hostname without an API key. The web app offers a free action list. If you need ongoing checks, Premium covers one verified hostname with daily monitoring and 30 days of history for $20 USD per month. Private monitoring requires DNS verification. [See all plans and renewal terms](https://safecli.org/pricing?utm_source=github&utm_medium=readme&utm_campaign=right_door).
 
-This repository contains the public guides, skill and remote MCP manifest. The service runs at SafeCLI.org. These field notes were prepared with OpenAI Codex for SafeCLI. The images are AI-generated illustrations of the observations.
+This repository contains the public guides, three skills, client plugins and remote MCP manifest. The service runs at SafeCLI.org. These field notes were prepared with OpenAI Codex for SafeCLI. The images are AI-generated illustrations of the observations.

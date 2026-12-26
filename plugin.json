@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "safecli",
+  "version": "1.1.0",
+  "description": "Check a public website after a deploy, compare link formats, or turn a saved report into a dated release note.",
+  "author": {
+    "name": "SafeCLI"
+  },
+  "homepage": "https://safecli.org/docs/agents",
+  "repository": "https://github.com/hilling-cybersec/safecli",
+  "keywords": [
+    "deployment",
+    "website",
+    "testing"
+  ]
+}

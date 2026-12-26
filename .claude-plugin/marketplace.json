@@ -1,0 +1,16 @@
+{
+  "name": "safecli-org",
+  "owner": {
+    "name": "SafeCLI"
+  },
+  "plugins": [
+    {
+      "name": "safecli",
+      "source": "./",
+      "description": "Check a public website after a deploy, compare link formats, or turn a saved report into a dated release note."
+    }
+  ],
+  "metadata": {
+    "description": "Three skills for public website checks, link rendering and release notes."
+  }
+}
