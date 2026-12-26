@@ -34,6 +34,17 @@ The fourth case is easy to miss. A visitor enters an apartment, then deliberatel
 
 This model exercises the rule in isolation. A browser test still has to trigger the real input event, let the startup request finish and read the displayed value before submission.
 
+## Add an autosave and a second tab
+
+A [DEV reader](https://dev.to/ongyeollab/comment/41oc3) suggested checking the outgoing save as well as the visible field. The [four additional tests](examples/draft-order.test.mjs) isolate the ordering problem. Run them with `node --test examples/draft-order.test.mjs`.
+
+1. A request sends 12A against server revision 7. Acknowledgement 8 arrives. A late poll for revision 7 must leave 12A alone, even after someone edits another field.
+2. Change one thing. Clear the unit before acknowledgement 8 arrives. The screen and the next save must both contain the empty string. The request in flight only knew about the earlier edit.
+3. Two tabs can each call their first edit number 1. Those local counters cannot tell which value wins. When an accepted server snapshot conflicts with an unsaved local edit, show both values and pause the save. An unrelated field can still update.
+4. A response for record B cannot change the state of record A.
+
+These examples assume one active record, complete server snapshots with increasing revisions, and accepted writes with unchanged values. A real service must enforce the expected revision on writes. A browser test should also inspect the outgoing request after the draft arrives. The model omits transport and storage.
+
 ## A small release note
 
 > On the test form, typing 12A before startup finished left 21A on screen. The same input after startup stayed 12A. We stopped before submission. The form owner can reproduce both runs and compare the field after startup.
