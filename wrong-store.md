@@ -21,6 +21,20 @@ Pick the location page your customers actually use. Before following the order b
 
 If two locations share one order link, compare both pages before editing either. A link can be correct for one of them. After an approved fix, reopen the original page and the neighboring one.
 
+## Run a small regression test
+
+In this fictional test all three menus return HTTP 200. A maps to the expected branch. B maps to the other branch in town. C shows no usable pickup identifier. What does the page-level check miss?
+
+From a checkout, run the [offline fixture](examples/pickup.test.mjs) with Node.js 20 or later.
+
+```sh
+node --test examples/pickup.test.mjs
+```
+
+The test checks the three outcomes separately. It also catches an easy mistake in JavaScript. Two missing values compare equal with `null === null`, even though the test learned nothing about either location.
+
+Only compare IDs from a shared branch catalog. If the provider uses a different naming system, ask for an approved mapping or compare the pickup address manually. Use a mismatch to open a review. A provider might route several storefronts through one kitchen.
+
 ## Give the result to a teammate
 
 > Selected location ___ · Promised action ___ · Destination address ___ · Time ___ · Evidence still needed ___ · Owner ___
