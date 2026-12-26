@@ -1,5 +1,7 @@
 # SafeCLI.org
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-hilling-cybersec-safecli-018a1bc9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-hilling-cybersec-safecli-018a1bc9)
+
 **How far did a visitor actually get?** Ask your coding agent to check your public website after a deploy. Get the last verified step, the next question and the person who can answer it.
 
 [Check your website](https://safecli.org/?utm_source=github&utm_medium=readme&utm_campaign=right_door) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
