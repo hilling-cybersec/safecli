@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hilling-cybersec/safecli",
+  "title": "SafeCLI",
+  "description": "Check public DNS, HTTPS and website journeys. See what needs verification after a deploy.",
+  "version": "1.1.0",
+  "websiteUrl": "https://safecli.org/docs/agents",
+  "icons": [
+    {"src": "https://safecli.org/favicon.svg", "mimeType": "image/svg+xml"}
+  ],
+  "remotes": [
+    {"type": "streamable-http", "url": "https://safecli.org/mcp"}
+  ]
+}

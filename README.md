@@ -1,0 +1,63 @@
+# SafeCLI.org
+
+**How far did a visitor actually get?** Ask your coding agent to check your public website after a deploy. Get the last verified step, the next question and the person who can answer it.
+
+[Check your website](https://safecli.org/?utm_source=github&utm_medium=readme&utm_campaign=right_door) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
+
+## Try this in Claude Code
+
+```sh
+claude mcp add --transport http safecli https://safecli.org/mcp
+```
+
+Use the hosted server over Streamable HTTP. Public tools need no key. Replace the example with a public hostname you manage.
+
+> Run SafeCLI’s check_website for example.com. Give me three lines for a release comment. What did you verify, what is still unknown, and who should check it next? Include the observation time.
+
+<details>
+<summary>Cursor and Codex setup</summary>
+
+In Cursor, merge this entry into your MCP configuration.
+
+```json
+{"mcpServers":{"safecli":{"url":"https://safecli.org/mcp"}}}
+```
+
+In Codex, add this block to your MCP configuration if the name is available.
+
+```toml
+[mcp_servers.safecli]
+url = "https://safecli.org/mcp"
+```
+
+Check the connection with `get_pricing`. It only reads plan information. See the [setup and removal instructions](https://safecli.org/docs/agents).
+
+</details>
+
+## What the answer looks like
+
+On December 26, 2026 at 14:29 UTC we checked our own domain, **safecli.org**.
+
+| Public step | Observation |
+| --- | --- |
+| DNS | Verified |
+| Website entry | Verified |
+| Published sign-in | Needs review |
+
+The next test belongs to the sign-in service owner. Can a test account reach its own protected page in the intended environment? Keep credentials and customer records out of the report.
+
+[Read the response excerpt](examples/safecli.org.json) · [Use the deploy check skill](skills/safecli-deploy-check/SKILL.md)
+
+## Three exercises for your next release
+
+1. **Follow the Order button.** All 279 location pages in a December field study loaded. Five marketplace links opened another branch. [See the example and try the address check](wrong-store.md).
+2. **Check a link before anyone clicks.** One of five renderer settings turned a bare domain into plain text. [Run the comparison](link-format.md).
+3. **Write a release comment.** [Use a terminal](terminal.md) to separate a public check from a private owner test.
+
+<a href="wrong-store.md"><img width="430" src="images/field-map.png" alt="Schematic map of California showing a Glendale order link opening a Gilroy menu."></a>
+
+## What is free?
+
+The public MCP tools and the domain journey API can check a public hostname without an API key. The web app offers a free action list. If you need ongoing checks, Premium covers one verified hostname with daily monitoring and 30 days of history for $20 USD per month. Private monitoring requires DNS verification. [See all plans and renewal terms](https://safecli.org/pricing?utm_source=github&utm_medium=readme&utm_campaign=right_door).
+
+This repository contains the public guides, skill and remote MCP manifest. The service runs at SafeCLI.org. These field notes were prepared with OpenAI Codex for SafeCLI. The map and receipt are AI-generated illustrations.

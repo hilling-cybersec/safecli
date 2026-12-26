@@ -1,0 +1,12 @@
+{
+  "host": "example.com",
+  "reviewedAt": "2026-12-26T14:33:54.050Z",
+  "ownerEvidence": "not-requested",
+  "evidence": [
+    "Markdown-it 14.3.4 (v14 linkify behavior) · bare: http · HTTPS: https",
+    "Markdown-it 15.1.1 (default linkify) · bare: plain · HTTPS: https",
+    "Markdown-it 15.1.1 (bare-link opt-in) · bare: http · HTTPS: https",
+    "LinkifyJS 4.4.0 · bare: http · HTTPS: https",
+    "Autolinker 4.1.5 · bare: http · HTTPS: https"
+  ]
+}

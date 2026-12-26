@@ -1,0 +1,24 @@
+{
+  "host": "safecli.org",
+  "checkedAt": "2026-12-26T14:29:49.597Z",
+  "stages": [
+    {
+      "label": "Public DNS",
+      "state": "verified"
+    },
+    {
+      "label": "Website entry",
+      "state": "verified"
+    },
+    {
+      "label": "Published sign-in",
+      "state": "review"
+    }
+  ],
+  "nextAction": {
+    "title": "Verify the owner’s sign-in journey",
+    "owner": "Sign-in service owner",
+    "detail": "In the company’s test environment, confirm the intended account reaches its own protected page. Record the environment, application revision, intended role, and the verified milestone without sending credentials or customer data.",
+    "mode": "owner-evidence"
+  }
+}
