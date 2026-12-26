@@ -4,6 +4,8 @@
 
 [Check your website](https://safecli.org/?utm_source=github&utm_medium=readme&utm_campaign=right_door) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
 
+[**Play the three cases**](https://hilling-cybersec.github.io/safecli/) · A menu, a message and a release. Decide what the evidence proves in each case. No sign-in or installation.
+
 ## Try this in Claude Code
 
 ```sh

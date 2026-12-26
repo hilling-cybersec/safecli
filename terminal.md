@@ -14,10 +14,32 @@ curl -fsS https://safecli.org/api/v1/domain-journey \
 2. Read each entry in `stages`. An HTTP 200 from the API can still carry a partial report.
 3. Use `nextAction` to name an owner and the test that would settle the open question.
 
-Write a short release note.
+## Can you approve this release?
+
+A teammate asks at 14:36 UTC whether a change that finished at 14:35 fixed sign-in. You have this [saved response excerpt](examples/safecli.org.json) from our own domain. The hostname and report are real. The release time is hypothetical.
+
+| Time on December 26 | Evidence | Decision |
+| --- | --- | --- |
+| 14:29 UTC | DNS and website entry verified, published sign-in needs review | Keep as the before picture |
+| 14:35 UTC | Example release finished | The old observation is six minutes early |
+| 14:36 UTC | Question arrives in chat | Request a fresh public observation when allowed |
+
+You can try the handoff without calling a service. From a local copy of the repository, use [jq](https://jqlang.org/) to extract only what the report says.
+
+```sh
+jq -r '.host, .checkedAt, (.stages[] | [.label, .state] | @tsv), .nextAction.owner' examples/safecli.org.json
+```
+
+Here is the comment I would send.
+
+> The last check of safecli.org at 14:29 UTC predates this release. DNS and website entry worked then. Please recheck the public route after the change. The sign-in service owner can use a test account to confirm access to the intended protected page in the test environment.
+
+A status of `review` leaves a question open. If the next public report verifies entry again, the owner still has a private step to check. Keep any credentials and customer records out of both the request and the handoff.
+
+## Reuse the comment
 
 > At [time], [host] reached [last verified step]. [Next step] still needs [evidence]. [Owner] can confirm it by [smallest test].
 
 For a recheck, honor the indicated cooldown and any Retry-After header. Compare the same hostname and step. A new timestamp alone cannot establish that a fix worked.
 
-[API details](https://safecli.org/docs/api-reference#domain-journey) · [Review your site in the browser](https://safecli.org/?utm_source=github&utm_medium=tutorial&utm_campaign=right_door)
+[Try three examples](https://hilling-cybersec.github.io/safecli/) · [API details](https://safecli.org/docs/api-reference#domain-journey) · [Review your site in the browser](https://safecli.org/?utm_source=github&utm_medium=tutorial&utm_campaign=right_door)
