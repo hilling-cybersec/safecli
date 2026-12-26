@@ -6,6 +6,8 @@
 
 [**Check a public hostname you manage →**](https://safecli.org/?utm_source=github&utm_medium=readme&utm_campaign=release_time#check) Enter just the hostname. SafeCLI checks the public route and reports when it looked. Compare that time with your deploy before using the result. No account or API key required for the public check.
 
+**If the web report shows a finding**, choose **Resolve** to inspect the evidence. Use **Preview prompt** to check the proposed task before sharing it with a coding agent. After the change ships, compare the new observation time with the release time.
+
 [See a saved report](examples/safecli.org.json) · [Use curl](terminal.md) · [Run in GitHub Actions](action/README.md#try-a-manual-check) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
 
 [**Which build did you test?**](https://hilling-cybersec.github.io/safecli/timing/) · Move the deployment time, change the serving build and copy the release note. The exercise runs in your browser.
@@ -20,7 +22,7 @@ claude mcp add --transport http safecli https://safecli.org/mcp
 
 Use the hosted server over Streamable HTTP. Public tools need no key. Replace the example with a public hostname you manage.
 
-> Run SafeCLI’s check_website for example.com. Give me three lines for a release comment. What did you verify, what is still unknown, and who should check it next? Include the observation time.
+> Run SafeCLI’s check_website for example.com. Draft a short release comment. Include the observation time, what it proves, what it cannot confirm and the next test for the owner.
 
 <details>
 <summary>Cursor and Codex setup</summary>
@@ -101,14 +103,27 @@ The next test belongs to the sign-in service owner. Can a test account reach its
 | A hostname you manage | [Check a deployment](skills/safecli-deploy-check/SKILL.md) | A public check via MCP or HTTP, or an existing report. |
 | A domain that became plain text | [Compare link formats](skills/safecli-link-format/SKILL.md) | A [saved comparison](examples/renderer.json) or a hostname for the renderer. |
 
-Review the selected file first. To try the offline skill from a checkout, copy its folder to your project's Claude Code skills directory if that name is available.
+### Try the release-note skill offline
+
+Review [the single skill file](skills/safecli-release-note/SKILL.md). It includes its own example. To install it without a plugin or server connection, open a terminal in **your project** and replace `/path/to/safecli` with the path to your separate checkout of this repository. The command stops if the destination already exists.
 
 ```sh
-mkdir -p .claude/skills
-test ! -e .claude/skills/safecli-release-note && cp -R skills/safecli-release-note .claude/skills/
+(
+  set -e
+  kit="/path/to/safecli"
+  src="$kit/skills/safecli-release-note/SKILL.md"
+  test -f "$src"
+  mkdir -p .claude/skills
+  mkdir .claude/skills/safecli-release-note
+  cp "$src" .claude/skills/safecli-release-note/
+)
 ```
 
-> Read examples/safecli.org.json with the safecli-release-note skill. The deployment finished on December 26 at 14:32 UTC. Draft a handoff. Work from the saved report only.
+Start a new Claude Code session in the same project. Try this prompt.
+
+> Use the example inside the safecli-release-note skill. Deployment finished on December 26, 2026 at 14:32 UTC. Write a release note from the example alone. What can’t it confirm?
+
+Look for the 14:29:49 UTC observation, a warning that it predates the release and a separate test for private access. Move deployment back to 14:20. The time comparison changes. The private test stays open.
 
 ## Four exercises for your next release
 
