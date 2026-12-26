@@ -1,5 +1,7 @@
 # A release comment from a public hostname
 
+<img src="images/login.png" width="460" alt="A SafeCLI.org website check verified DNS and website entry and left sign-in for review.">
+
 Replace `example.com` with a public hostname you manage. This request sends the hostname to SafeCLI. Leave paths, credentials and private data out.
 
 ```sh

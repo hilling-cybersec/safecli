@@ -1,5 +1,7 @@
 # When a domain turns into plain text
 
+<img src="images/link.png" width="460" alt="Markdown-it 15.1.1 default linkify comparison of plain text and a clickable HTTPS URL.">
+
 A writer sees a clickable address in preview. A reader gets plain text. Before debugging the website, check how the message was rendered.
 
 We passed `example.com` to the public `review_domain` tool on December 26, 2026. This local comparison does not visit the destination.

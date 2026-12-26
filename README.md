@@ -73,4 +73,4 @@ The next test belongs to the sign-in service owner. Can a test account reach its
 
 The public MCP tools and the domain journey API can check a public hostname without an API key. The web app offers a free action list. If you need ongoing checks, Premium covers one verified hostname with daily monitoring and 30 days of history for $20 USD per month. Private monitoring requires DNS verification. [See all plans and renewal terms](https://safecli.org/pricing?utm_source=github&utm_medium=readme&utm_campaign=right_door).
 
-This repository contains the public guides, skill and remote MCP manifest. The service runs at SafeCLI.org. These field notes were prepared with OpenAI Codex for SafeCLI. The map and receipt are AI-generated illustrations.
+This repository contains the public guides, skill and remote MCP manifest. The service runs at SafeCLI.org. These field notes were prepared with OpenAI Codex for SafeCLI. The images are AI-generated illustrations of the observations.
