@@ -1,0 +1,25 @@
+name: Check SafeCLI public release evidence
+on:
+  workflow_dispatch:
+    inputs:
+      deployed-at:
+        description: Optional deployment completion time with zone, for example 2026-12-26T14:35:00Z
+        required: false
+        type: string
+permissions: {}
+jobs:
+  observe:
+    if: github.repository == 'hilling-cybersec/safecli' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Summarize public evidence for safecli.org
+        uses: ./
+        with:
+          hostname: safecli.org
+          deployed-at: ${{ inputs.deployed-at }}

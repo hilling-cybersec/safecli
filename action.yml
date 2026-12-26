@@ -1,0 +1,36 @@
+name: SafeCLI public release evidence
+description: Compare one dated public website observation with a deployment and identify the next owner check.
+author: SafeCLI
+inputs:
+  hostname:
+    description: Exact public hostname you manage and authorize SafeCLI to check. Omit URLs, paths and private names.
+    required: true
+  deployed-at:
+    description: Optional deployment completion time with seconds and a UTC offset, for example 2026-12-26T14:35:00Z.
+    required: false
+  refresh:
+    description: Request a new observation after a change. A cooldown can still return a cached observation.
+    required: false
+    default: 'false'
+outputs:
+  timing:
+    description: Observation relative to deployment. One of before, after, tied, unknown or not-compared.
+  checked-at:
+    description: Observation time in UTC, or unknown.
+  source:
+    description: Observation source from history. One of fresh, cache or unknown.
+  recheck-after:
+    description: Earliest eligible recheck time in UTC, or unknown.
+  status:
+    description: Public report status, or unknown. Reachability alone leaves private steps open.
+  last-verified:
+    description: Last consecutive verified public stage, or none.
+  first-open:
+    description: First public stage without verification, none if all three were verified, or unknown.
+  first-open-state:
+    description: State of that stage, or missing, unknown or none.
+  next-owner:
+    description: Recognized owner role from the report, or unknown.
+runs:
+  using: node24
+  main: action/check.cjs
