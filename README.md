@@ -113,6 +113,10 @@ test ! -e .claude/skills/safecli-release-note && cp -R skills/safecli-release-no
 
 <a href="wrong-store.md"><img width="430" src="images/field-map.png" alt="Schematic map of California showing a Glendale order link opening a Gilroy menu."></a>
 
+## Will the retry fit?
+
+[Try the launch cutoff calculator](https://hilling-cybersec.github.io/safecli/cutoff/). A 14:00 launch can be ten minutes late at 13:00 even if the first test finishes on time. Change the edit, test and retry estimates to see your last start time. The calculator separates waiting for approval from the time it takes to resume. All calculations stay in the tab.
+
 ## What is free?
 
 The public MCP tools and the domain journey API can check a public hostname without an API key. The web app offers a free action list. If you need ongoing checks, Premium covers one verified hostname with daily monitoring and 30 days of history for $20 USD per month. Private monitoring requires DNS verification. [See all plans and renewal terms](https://safecli.org/pricing?utm_source=github&utm_medium=readme&utm_campaign=right_door).
