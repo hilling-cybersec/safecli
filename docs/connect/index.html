@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Connect Claude Code, Codex, Cursor or VS Code to the hosted SafeCLI MCP server. Copy a client configuration and choose a first public check.">
+<title>Connect your agent · SafeCLI.org</title>
+<link rel="stylesheet" href="connect.css">
+<script defer src="connect.js"></script>
+</head>
+<body>
+<header><a href="https://safecli.org/">SafeCLI.org</a><span>Agent setup</span><a href="https://safecli.org/?utm_source=github_pages&amp;utm_medium=setup&amp;utm_campaign=connect#check">Check in browser ↗</a></header>
+<main>
+<h1>Connect your agent</h1>
+<p class="lead">Check a public website after a deploy. No API key required.</p>
+<section>
+<h2><span>01</span> Choose your client</h2>
+<div id="clients" role="group" aria-label="Client" hidden></div>
+<p id="where">Run this from your project directory in a terminal with Claude Code installed.</p>
+<div class="sample"><pre id="config">claude mcp add --transport http safecli https://safecli.org/mcp</pre><button data-copy="config" hidden>Copy setup</button></div>
+<p class="meta"><a id="ref" href="https://code.claude.com/docs/en/mcp">Claude Code guide ↗</a> <span id="undo">Remove with <code>claude mcp remove safecli</code>.</span></p>
+<noscript><a href="https://github.com/hilling-cybersec/safecli#try-just-the-public-check-in-claude-code">More client configurations</a></noscript>
+</section>
+<section>
+<h2><span>02</span> Choose a first request</h2>
+<div id="goals" role="group" aria-label="First request" hidden></div>
+<p id="notice">Replace YOUR_HOST with one public hostname you manage. Your client sends that hostname to SafeCLI.</p>
+<div class="sample"><pre id="prompt">Use SafeCLI check_website once for YOUR_HOST. Give me the exact hostname, observation time and first step that still needs a person to verify it. Leave private access untested.</pre><button data-copy="prompt" hidden>Copy prompt</button></div>
+<p class="meta">Only copy what you intend to run. This page makes no MCP calls.</p>
+</section>
+<section>
+<h2><span>03</span> Read the result</h2>
+<p id="expect">Compare the reported hostname with the one you requested. If the observation predates the deploy or falls in the same second, leave the release unconfirmed. A later observation still needs a build ID to show what served it.</p>
+<details><summary>My browser shows HTTP 405</summary><p>Opening <code>/mcp</code> sends a GET. The client sends MCP requests via POST. Use the setup above, then check whether the client lists <code>check_website</code>. Read the <a href="https://safecli.org/docs/agents">human guide</a> in your browser.</p></details>
+<details><summary>I copied a link and got HTML</summary><p>Compare the configured URL with <code>https://safecli.org/mcp</code>. The path <code>/docs/agents</code> opens a guide. Change the URL for the SafeCLI entry only, then reconnect.</p></details>
+<details><summary>I’m being asked to sign in</summary><p>Some clients offer OAuth while adding a server. Read the requested scopes. The public tools here require no private access. If the client insists, you can use the <a href="https://safecli.org/#check">web checker</a>. Private monitoring status requires a connected account and permission to read monitoring.</p></details>
+<details><summary>The tool name is unknown</summary><p>Refresh the available tools. Use the name your client shows for <code>check_website</code> to check a site. <code>review_domain</code> tests link formatting. <code>get_pricing</code> takes no arguments and makes no purchase.</p></details>
+</section>
+<footer><a href="https://safecli.org/docs/agents">Agent guide</a><a href="https://safecli.org/docs/privacy">Data use</a><a href="https://safecli.org/pricing?utm_source=github_pages&amp;utm_medium=setup&amp;utm_campaign=connect">Monitoring plans</a><a href="https://github.com/hilling-cybersec/safecli">GitHub ↗</a></footer>
+</main>
+<div id="status" role="status"></div>
+</body>
+</html>

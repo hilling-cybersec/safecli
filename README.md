@@ -8,6 +8,8 @@
 
 **If the web report shows a finding**, choose **Resolve** to inspect the evidence. Use **Preview prompt** to check the proposed task before sharing it with a coding agent. After the change ships, compare the new observation time with the release time.
 
+[**Connect your agent**](https://hilling-cybersec.github.io/safecli/connect/) · Copy the setup for Claude Code, Codex, Cursor or VS Code. If your browser shows HTTP 405, use the MCP client to list tools. The server expects POST requests.
+
 [See a saved report](examples/safecli.org.json) · [Use curl](terminal.md) · [Run in GitHub Actions](action/README.md#try-a-manual-check) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
 
 [**Which build did you test?**](https://hilling-cybersec.github.io/safecli/timing/) · Move the deployment time, change the serving build and copy the release note. The exercise runs in your browser.
