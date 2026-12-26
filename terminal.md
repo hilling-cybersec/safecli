@@ -36,6 +36,20 @@ Here is the comment I would send.
 
 A status of `review` leaves a question open. If the next public report verifies entry again, the owner still has a private step to check. Keep any credentials and customer records out of both the request and the handoff.
 
+## Which page returned 200?
+
+In the saved example, each stage has only a label and a state. An agent working from that excerpt should write “Redirect and HTTP status not supplied.” The status of the API request belongs to the report. It cannot stand in for the status of a login page.
+
+If a site owner supplies a shareable trace, attach each code to its own step. Here is a **fictional** example.
+
+| Observed step | What a release note can say |
+| --- | --- |
+| Public entry returned 302 to login.example.com | Entry redirected to the expected public host |
+| Login page returned 200 | The page responded |
+| No account test was supplied | Access to the protected page is still unknown |
+
+Use only approved public destinations. Leave query strings, fragments, tenant identifiers, sensitive paths and private hosts out of a shared note. Keep any exact private trace with the responsible owner.
+
 ## Reuse the comment
 
 > At [time], [host] reached [last verified step]. [Next step] still needs [evidence]. [Owner] can confirm it by [smallest test].
