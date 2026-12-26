@@ -34,6 +34,19 @@ Check the connection with `get_pricing`. It only reads plan information. See the
 
 </details>
 
+<details>
+<summary>Gemini CLI extension</summary>
+
+The [extension manifest](gemini-extension.json) connects the hosted MCP server. Review it and the [deploy check skill](skills/safecli-deploy-check/SKILL.md) before installing. A public check sends the requested hostname to SafeCLI.
+
+```sh
+gemini extensions install https://github.com/hilling-cybersec/safecli
+```
+
+Start a new session and ask for the public `get_pricing` tool to confirm the connection. Remove the extension with `gemini extensions uninstall safecli`.
+
+</details>
+
 ## What the answer looks like
 
 On December 26, 2026 at 14:29 UTC we checked our own domain, **safecli.org**.
