@@ -14,14 +14,41 @@ The [saved SafeCLI.org report](../examples/safecli.org.json) is from 14:29:49 UT
 
 Keep that observation as a baseline. Ask the sign-in owner to test access to the intended protected page privately. Even a verified sign-in link establishes only a public route.
 
+## Try a manual check
+
+Create a repository variable named `PUBLIC_WEBSITE_HOSTNAME` for one public hostname you manage. Save this as `.github/workflows/public-check.yml` on your default branch. Start it from **Actions → Check public website → Run workflow**. You can leave the deployment time blank.
+
+```yaml
+name: Check public website
+on:
+  workflow_dispatch:
+    inputs:
+      deployed_at:
+        description: Optional UTC release time such as 2026-12-26T14:35:00Z
+        type: string
+        required: false
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: hilling-cybersec/safecli@27123c4c814b49554b310eb0b776f8b8a5e4092c
+        with:
+          hostname: ${{ vars.PUBLIC_WEBSITE_HOSTNAME }}
+          deployed-at: ${{ inputs.deployed_at }}
+```
+
+Read the job summary. A check that predates the release gives you a baseline. If you need a fresh observation, check the earliest recheck time first. [See the project’s test run](https://github.com/hilling-cybersec/safecli/actions/runs/51984154900) on safecli.org with a hypothetical release time.
+
 ## Add a step to a trusted job
 
-Replace `REVIEWED_COMMIT_SHA` with the full 40-character commit ID you reviewed. Set the repository variable `PUBLIC_WEBSITE_HOSTNAME` to one exact public hostname you manage. Keep it under the release owner’s control. Never take it from a pull request, branch name or user comment.
+These examples pin the [tested revision](https://github.com/hilling-cybersec/safecli/tree/27123c4c814b49554b310eb0b776f8b8a5e4092c). Review it before installing. Set the repository variable `PUBLIC_WEBSITE_HOSTNAME` to one exact public hostname you manage. Keep it under the release owner’s control. Never take it from a pull request, branch name or user comment.
 
 ```yaml
 - name: Record public website evidence
   id: website
-  uses: hilling-cybersec/safecli@REVIEWED_COMMIT_SHA
+  uses: hilling-cybersec/safecli@27123c4c814b49554b310eb0b776f8b8a5e4092c
   with:
     hostname: ${{ vars.PUBLIC_WEBSITE_HOSTNAME }}
     deployed-at: ${{ steps.deploy.outputs.completed_at }}

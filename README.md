@@ -6,7 +6,7 @@
 
 [**Check a public hostname you manage →**](https://safecli.org/?utm_source=github&utm_medium=readme&utm_campaign=release_time#check) Enter just the hostname. SafeCLI checks the public route and reports when it looked. Compare that time with your deploy before using the result. No account or API key required for the public check.
 
-[See a saved report](examples/safecli.org.json) · [Use curl](terminal.md) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
+[See a saved report](examples/safecli.org.json) · [Use curl](terminal.md) · [Run in GitHub Actions](action/README.md#try-a-manual-check) · [Agent guide](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference) · [Plans](https://safecli.org/pricing)
 
 [**Play the three cases**](https://hilling-cybersec.github.io/safecli/) · A menu, a message and a release. Decide what the evidence proves in each case. No sign-in or installation.
 
