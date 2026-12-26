@@ -65,6 +65,23 @@ The next test belongs to the sign-in service owner. Can a test account reach its
 
 [Read the response excerpt](examples/safecli.org.json) · [Use the deploy check skill](skills/safecli-deploy-check/SKILL.md)
 
+## Choose a skill
+
+| What you have | Use this skill | What it needs |
+| --- | --- | --- |
+| A saved report from a deployment | [Write a release note](skills/safecli-release-note/SKILL.md) | A redacted excerpt and a release time. Works offline. |
+| A hostname you manage | [Check a deployment](skills/safecli-deploy-check/SKILL.md) | A public check via MCP or HTTP, or an existing report. |
+| A domain that became plain text | [Compare link formats](skills/safecli-link-format/SKILL.md) | A [saved comparison](examples/renderer.json) or a hostname for the renderer. |
+
+Review the selected file first. To try the offline skill from a checkout, copy its folder to your project's Claude Code skills directory if that name is available.
+
+```sh
+mkdir -p .claude/skills
+test ! -e .claude/skills/safecli-release-note && cp -R skills/safecli-release-note .claude/skills/
+```
+
+> Read examples/safecli.org.json with the safecli-release-note skill. The deployment finished on December 26 at 14:32 UTC. Draft a handoff. Work from the saved report only.
+
 ## Four exercises for your next release
 
 1. **Follow the Order button.** All 279 location pages in a December field study loaded. Five marketplace links opened another branch. [See the example and try the address check](wrong-store.md).
