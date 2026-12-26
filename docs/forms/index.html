@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>What will autosave send? · SafeCLI.org</title>
+  <meta name="description" content="Replay a late draft, an intentional deletion, a stale response and a second tab. Compare the visible apartment with the next outgoing edit.">
+  <link rel="stylesheet" href="forms.css">
+  <script defer src="forms.js"></script>
+</head>
+<body>
+  <header><strong>SafeCLI.org</strong><span>Website field notes</span><a href="../index.html">All three cases ↗</a></header>
+  <main>
+    <h1>What will autosave send?</h1>
+    <p class="intro">You typed 12A. A saved draft says 21A. Both pass a three-character check.</p>
+    <noscript>Enable JavaScript to replay the edits. The written test is linked below.</noscript>
+    <section id="lab" aria-label="Apartment form replay" hidden>
+      <nav aria-label="Cases">
+        <button type="button">Late draft</button><button type="button">Deliberate clear</button>
+        <button type="button">Stale poll</button><button type="button">Two tabs</button>
+      </nav>
+      <div class="control">
+        <button id="prev" type="button" aria-label="Previous event">← Back</button>
+        <span id="step"></span>
+        <button id="next" type="button"></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true" id="result">
+        <h2 id="event"></h2>
+        <div class="compare">
+          <section><h3>Last reply wins</h3><strong id="raw"></strong><span id="rawSave"></span></section>
+          <section><h3>Preserve local edits</h3><strong id="kept"></strong><span id="keptSave"></span></section>
+        </div>
+        <p id="reason"></p>
+      </div>
+      <ol id="track" aria-label="Event sequence"></ol>
+    </section>
+    <details>
+      <summary>How to test your form</summary>
+      <p>Use a test record with invented data. Pause a draft response, edit the field and let the response arrive. Compare the visible value with the next outgoing change before it reaches storage. Repeat after clearing the field. Keep private data out of the test.</p>
+      <p>Here, the left form replaces the field with each response and submits the whole visible value. The right form sends only local changes, checks server revisions and pauses on a conflict. An empty string means an explicit clear. “No edit” means the field is omitted.</p>
+      <p>The replay uses fictional events in this tab. It sends no requests and models one record with ordered server revisions and accepted saves that preserve the submitted values. A real server must also reject writes against an outdated revision.</p>
+    </details>
+  </main>
+  <footer>
+    <a href="https://github.com/hilling-cybersec/safecli/blob/main/input.md">Read the tests ↗</a>
+    <a href="https://dev.to/ongyeollab/comment/41oc3">The reader’s question ↗</a>
+    <a href="https://safecli.org/docs/proactive-telemetry?utm_source=github_pages&amp;utm_medium=forms&amp;utm_campaign=autosave">SafeCLI.org · Input preservation ↗</a>
+  </footer>
+</body>
+</html>

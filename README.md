@@ -130,7 +130,7 @@ Look for the 14:29:49 UTC observation, a warning that it predates the release an
 1. **Follow the Order button.** All 279 location pages in a December field study loaded. Five marketplace links opened another branch. [See the example and try the address check](wrong-store.md).
 2. **Check a link before anyone clicks.** One of five renderer settings turned a bare domain into plain text. [Run the comparison](link-format.md).
 3. **Write a release comment.** [Use a terminal](terminal.md) to separate a public check from a private owner test.
-4. **Type before the form settles.** What would a length check miss if 12A became 21A? [Try the early and late runs](input.md) or [run four tests offline](examples/input.test.mjs).
+4. **Type before the form settles.** What would a length check miss if 12A became 21A? [Replay four autosave cases](https://hilling-cybersec.github.io/safecli/forms/) or [try the early and late runs on your form](input.md).
 
 <a href="wrong-store.md"><img width="430" src="images/field-map.png" alt="Schematic map of California showing a Glendale order link opening a Gilroy menu."></a>
 

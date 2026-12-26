@@ -6,6 +6,8 @@ A fictional form starts up with an address field already on screen. You type `12
 
 A test that checks only length passes twice.
 
+[Replay the form in your browser](https://hilling-cybersec.github.io/safecli/forms/). Choose **Deliberate clear**, send 12A and empty the field before the reply. Compare what is visible with what each version would send next. The replay runs locally with fictional values.
+
 ## Compare the same action at two times
 
 Use a test form you own, with invented data. Stop before submitting. Keep any real address or personal account information out of the example.
