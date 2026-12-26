@@ -59,8 +59,9 @@
           <legend>Work in order <span>Minutes</span></legend>
           <label for="edit">Edit the message<input type="number" id="edit" inputmode="numeric" min="0" max="1440" step="1" value="35" required></label>
           <label for="test">Test the delivered copy<input type="number" id="test" inputmode="numeric" min="0" max="1440" step="1" value="20" required></label>
-          <label for="retry">Allow one retry<input type="number" id="retry" inputmode="numeric" min="0" max="1440" step="1" value="15" required></label>
+          <label for="retry">Allow one retry<input type="number" id="retry" aria-describedby="retryNote" inputmode="numeric" min="0" max="1440" step="1" value="15" required></label>
         </fieldset>
+        <p class="note" id="retryNote">Count each minute once. If the delivery test already includes a retry, enter 0 for the extra retry.</p>
         <fieldset aria-describedby="delayNote">
           <legend>Before the edit <span>Minutes</span></legend>
           <label for="wait">Wait for a decision<input type="number" id="wait" inputmode="numeric" min="0" max="1440" step="1" value="0" required></label>
@@ -70,6 +71,11 @@
         <button type="button" id="example">Try a 10 min wait and a 5 min restart</button>
       </form>
     </div>
+    <details class="decision">
+      <summary>What changed when approval arrived?</summary>
+      <p>For the next estimate, record when you asked, when you heard back and when work resumed. Keep requests that changed scope separate from simple approvals.</p>
+      <p><strong>Sample handoff</strong> · Asked 12:35 UTC · Answered 12:45 · Resumed 12:50 · Approved the subject line only. The body stays as tested. Recalculate the edit time for the smaller change.</p>
+    </details>
   </main>
   <footer>
     <span>Your inputs stay in this tab.</span>
