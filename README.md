@@ -38,6 +38,8 @@ In Codex, add this block to your MCP configuration if the name is available.
 url = "https://safecli.org/mcp"
 ```
 
+In an isolated Codex CLI 0.180.0-alpha.5.1 profile, `codex mcp get safecli --json` showed the TOML entry as enabled. In the same build, adding the URL with `codex mcp add` also opened an OAuth prompt. Public checks require no private scopes. Read the requested permissions before connecting any owner account. To remove the entry, use `codex mcp remove safecli`.
+
 Check the connection with `get_pricing`. It only reads plan information. See the [setup and removal instructions](https://safecli.org/docs/agents).
 
 </details>
