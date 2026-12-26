@@ -1,5 +1,7 @@
 # SafeCLI.org
 
+[中文实操指南 · 门店链接与发布后检查](README.zh-CN.md)
+
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-hilling-cybersec-safecli-018a1bc9/badge.svg)](https://mcp-index.tensorblock.co/servers/github-hilling-cybersec-safecli-018a1bc9)
 
 **Your deploy finished at 14:32. Your website check is from 14:29.** Would you sign off?
