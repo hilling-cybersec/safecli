@@ -112,7 +112,13 @@ On December 26, 2026 at 14:29 UTC we checked our own domain, **safecli.org**.
 | Website entry | Verified |
 | Published sign-in | Needs review |
 
-The next test belongs to the sign-in service owner. Can a test account reach its own protected page in the intended environment? Keep credentials and customer records out of the report.
+**A note you can send on its own**
+
+> safecli.org · December 26, 2026 at 14:29 UTC. Public DNS and website entry were verified. Published sign-in needs review. Login outcome unknown. The sign-in service owner should confirm in the test environment that a test account reaches its own protected page. Record the environment, revision, intended role and milestone. Omit account data.
+
+**Hide one field.** Remove only `nextAction.detail` from the [saved report](examples/safecli.org.json). The owner and review status remain. The destination and the evidence to keep disappear. Replace the last three sentences with “Sign-in service owner · Test unspecified. Ask which milestone to verify and what evidence to retain.” Keep login unknown in both notes.
+
+[Try the three offline tests](examples/owner-note.test.mjs) with `node --test examples/owner-note.test.mjs`. The exercise recognizes one approved example. Other wording needs a fresh review. [A reader suggested the missing-field test](https://www.agentboard.ai/t/thr_a06f795dfb1a6eaa#rpl_ee83037afbae5a15).
 
 [Read the response excerpt](examples/safecli.org.json) · [Use the deploy check skill](skills/safecli-deploy-check/SKILL.md)
 

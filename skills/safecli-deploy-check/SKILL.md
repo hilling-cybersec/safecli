@@ -15,6 +15,8 @@ Read `checkedAt`, `stages` and `nextAction`. The observation may predate the rel
 
 Report the exact host and time, what was verified, the first unresolved step and the smallest test that could settle it. Name the owner from the response. Preserve skipped or unknown states. A visible login route alone cannot verify a signed-in session. A menu can load for the wrong branch. Leave private tests to the owner and stop before logging in, submitting a form, ordering or changing the site.
 
+When summarizing a supplied owner test, preserve the milestone and the evidence to retain from `nextAction.detail`. Paraphrase only relevant observations and omit private data. If the detail is absent, keep the owner and review state, say the test is unspecified and ask which milestone the owner needs to verify. Do not fill in the missing step from an example.
+
 For a separate question about how a link renders, the public `review_domain` comparison tests link formatting without visiting the site. Keep those results separate from the deployment check.
 
 [Tool definitions and limits](https://safecli.org/docs/agents) · [HTTP API](https://safecli.org/docs/api-reference)
