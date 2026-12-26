@@ -118,11 +118,20 @@
     $('copy').disabled = !valid
     const build = (expected ? 'Expected build ' + expected : 'No expected build supplied') +
       (served ? ', observed build ' + served + '.' : '. The observed build is unknown.')
+    // The release decision must travel with a handoff copied out of this page.
+    const boundary = {
+      before: 'a release after ' + clock(at) + ' UTC or private account access',
+      tie: 'which event came first or whether account access works',
+      unknown: 'which build answered or whether account access works',
+      wrong: 'whether build ' + expected + ' works or whether account access works',
+      match: 'whether a test account can open its own protected page'
+    }
     $('note').textContent = valid ? [
       (report === sample ? 'Example · ' : 'Draft · ') + report.host + ' · ' + day(at) + ' UTC',
       'Checked at ' + clock(at) + (cached ? ', cached copy opened at ' : ', report opened at ') + opened + '.',
       'Deployed at ' + deployment + '. ' + build,
-      evidence(report.stages), next
+      evidence(report.stages),
+      'Cannot confirm — ' + boundary[state] + '.', next
     ].join('\n') : 'Correct the IDs to prepare the handoff.'
   }
 

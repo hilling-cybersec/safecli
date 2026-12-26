@@ -22,6 +22,8 @@ Use when the user provides an existing SafeCLI report and asks what the team can
 
 Write the method, the thing to observe and the time window in the owner test. “Test sign-in again” leaves room for the next agent to substitute a public page load. For a rollout at 14:32 UTC, require a dated owner observation after 14:32 on the intended test build. A test account signs in and reaches its own protected page. An unauthenticated 200 at 14:40 and an account test at 14:28 each leave a different part of that question open.
 
+Name the decision the observation cannot support in the note itself. If a teammate copies the note without its surrounding discussion, this limit should still be visible.
+
 Keep the account and private page details with the owner. A shareable handoff only needs the role, build, time, method and observed milestone.
 
 ## Which build answered?
@@ -74,7 +76,7 @@ Expected handoff
 
 - Timing — The check predates the 14:32 UTC deployment. A fresh observation is needed.
 - Observed — Public DNS and the website entry were verified at 14:29:49 UTC. Observed build unknown.
-- Open — Published sign-in still needed review at that time.
+- Cannot confirm — This report cannot establish the result of the 14:32 release or confirm private account access.
 - Next — After 14:32 UTC, the sign-in owner should confirm the test build and record whether a test account signs in and reaches its own protected page.
 
 ## Try three variations
